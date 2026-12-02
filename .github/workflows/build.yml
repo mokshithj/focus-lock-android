@@ -4,9 +4,9 @@ name: Build FOCUS LOCK APK
 on:
   workflow_dispatch:
   push:
-    paths:
-      - 'FOCUS_LOCK_Android_Project.zip'
-      - '.github/workflows/build.yml'
+        paths:
+          - 'FOCUS_LOCK_2.0_Source.zip.zip'
+          - '.github/workflows/build.yml'
 
 permissions:
   contents: read
@@ -54,19 +54,9 @@ jobs:
       
       - name: Extract project
         run: |
-          unzip -q FOCUS_LOCK_Android_Project.zip -d source
-
-          mkdir -p source/focuslock/app/src/main/res/values
-
-          cat > source/focuslock/app/src/main/res/values/accessibility_strings.xml <<'EOF'
-          <resources>
-              <string name="accessibility_service_description">Blocks selected apps while a FOCUS LOCK session is active</string>
-          </resources>
-          EOF
-
-          sed -i 's|android:description="Blocks selected apps while a FOCUS LOCK session is active"|android:description="@string/accessibility_service_description"|' source/focuslock/app/src/main/res/xml/accessibility_config.xml
-
+          unzip -q FOCUS_LOCK_2.0_Source.zip.zip -d source
           test -f source/focuslock/settings.gradle.kts
+          test -f source/focuslock/app/src/main/res/values/accessibility_strings.xml
           
 
       - name: Build APK
